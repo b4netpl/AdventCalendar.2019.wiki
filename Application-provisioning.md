@@ -1,37 +1,62 @@
-virtualenv setup
+## virtualenv setup
+
 ```
 python3 -m venv venv
 source venv/bin/activate
 python -m pip install --upgrade pip
 ```
-flask setup with latest version of modules
-```
-python -m pip install Flask python-dotenv
-```
-flask setup with modules from requirements.txt
+
+## flask setup with modules from requirements.txt
+
 ```
 python -m pip install -r requirements.txt
 ```
-edit `.flaskenv`:
+
+## edit `.flaskenv`:
+
 ```
 FLASK_APP=advencal
 SECRET_KEY=whatever
 ```
-initialize db schema
+
+## initialize db schema
+
 ```
 flask db init
 flask db migrate -m "initial migration"
 flask db upgrade
 ```
-load initial data
+
+## load initial data
+
+### load empty calendar
+
+This will load empty calendar data into db. **NOTE:** This will erase all quests/answers data from db! 
 ```
-flask init-db-data
+flask init-data empty-calendar
 ```
-create quests dir
+
+### load Help section contents
+This will erase all contents of Help section and load default ones in language selected.
+```
+flask init-data help-data en
+```
+
+### load test user
+
+This will create a new admin user with username `test` and password `test`.
+```
+flask init-data test-user
+```
+
+## create quests dir
+
 ```
 mkdir advincal/static/quests
 ```
-run local instance
+
+## run local instance
+
 ```
 flask run
 ```
