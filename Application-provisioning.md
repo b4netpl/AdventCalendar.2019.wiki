@@ -39,14 +39,14 @@ flask init-data empty-calendar
 ### load Help section contents
 This will erase all contents of Help section and load default ones in language selected.
 ```
-flask init-data help-data en
+flask init-data help-load en
 ```
 
-### load test user
+### create test user
 
-This will create a new admin user with username `test` and password `test`.
+This will create a new admin user with username `test` and prompt for password.
 ```
-flask init-data test-user
+flask init-data create-user --username test
 ```
 
 ## create quests dir
